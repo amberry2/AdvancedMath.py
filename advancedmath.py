@@ -348,6 +348,22 @@ class fraction:
         self.numerator = result.numerator
         self.denominator = result.denominator
         return self
+    
+    def simplify(self):
+        from math import gcd
+        common = gcd(self.numerator, self.denominator)
+
+        self.numerator //= common
+        self.denominator //= common
+
+        return self
+
+
+
+
+            
+                
+
 
 
     
