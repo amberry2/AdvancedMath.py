@@ -1,5 +1,7 @@
 class probtable:
     def __init__(self, endnum=10, operator="+"):
+        self.endnum = endnum
+        self.operator = operator
         validops = ["+", "-", "/", "//", "%", "*", "**"]
         returnstring = ""
 
@@ -70,6 +72,18 @@ class probtable:
                 poss = poss+outcomes.count(number)/len(outcomes)
 
         return poss
+
+    def __add__(self, other):
+        if isinstance(other, probtable):
+            return probtable(self.endnum + other.endnum, self.operator)
+        else:
+            result = probtable(self.endnum, self.operator)
+            result.outcomes.append(other)
+            return result
+
+#######################################################################################################
+#######################################################################################################
+#######################################################################################################     
 
 def graph(y:str="x", start=-10, end=10, printcord=False):
     """
@@ -167,6 +181,10 @@ Draws a graph with the provided y val.
 
         if printcord:
             print(f"x: {str(xposmod)}, y: {str(ymod)}")
+
+#######################################################################################################
+#######################################################################################################
+#######################################################################################################
 
 # https://www.pythonmorsels.com/every-dunder-method/
 
@@ -306,6 +324,35 @@ class fraction:
         self.numerator = result.numerator
         self.denominator = result.denominator
         return self
+
+    def __itruediv__(self, other):
+        result = self/other
+        self.numerator = result.numerator
+        self.denominator = result.denominator
+        return self
+
+    def __imod__(self, other):
+        result = self%other
+        self.numerator = result.numerator
+        self.denominator = result.denominator
+        return self
+
+    def __ifloordiv__(self, other):
+        result = self//other
+        self.numerator = result.numerator
+        self.denominator = result.denominator
+        return self
+
+    def __ipow__(self, other):
+        result = self**other
+        self.numerator = result.numerator
+        self.denominator = result.denominator
+        return self
+
+
+    
+
+    
 
     
 
