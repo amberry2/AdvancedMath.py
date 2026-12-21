@@ -1,3 +1,5 @@
+# https://www.w3schools.com/python/python_ref_exceptions.asp
+
 class probtable:
     def __init__(self, endnum=10, operator="+"):
         self.endnum = endnum
@@ -6,7 +8,7 @@ class probtable:
         returnstring = ""
 
         if not operator in validops:
-            raise Exception
+            raise ValueError('Parmeter "operator" must be +, -, /, //, %, * or **.')
 
         xarray = []
         yarray = []
@@ -358,35 +360,4 @@ class fraction:
 
         return self
 
-
-
-
-            
-                
-
-
-
     
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-
-
